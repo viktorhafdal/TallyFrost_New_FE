@@ -1,0 +1,39 @@
+:root {
+    /* variables */
+    --font-family: 'Merge One', sans-serif;
+
+    --primary-bg: hsl(0, 0%, 7%);
+    --secondary-bg: hsl(0, 0%, 10%);
+    --tertiary-bg: hsl(0, 0%, 13%);
+
+    --primary-brand-text: var(--p-primary-color);
+    --primary-text: hsl(0, 0%, 95%);
+    --text-muted: hsl(0, 0%, 70%);
+    --text-contrast: hsl(0, 0%, 100%);
+
+    --danger-colour: rgba(197, 71, 71, 1);
+    --warning-colour: rgba(243, 142, 59, 1);
+}
+
+body {
+    background: var(--primary-bg);
+    color: var(--primary-text);
+    font-family: var(--font-family);
+}
+
+body.light {
+    --primary-bg: hsl(0, 0%, 85%);
+    --secondary-bg: hsl(0, 0%, 88%);
+    --tertiary-bg: hsl(0, 0%, 95%);
+
+    --primary-text: hsl(0, 0%, 5%);
+    --text-muted: hsl(0, 0%, 30%);
+    --text-contrast: hsl(0, 0%, 10%);
+}
+
+.container {
+    max-width: 50rem;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
