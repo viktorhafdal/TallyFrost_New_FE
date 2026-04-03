@@ -29,7 +29,7 @@ export default defineNuxtConfig({
   css:
   [
     'primeicons/primeicons.css',
-    '~/css/main.css',
+    '@/css/main.css',
   ],
 
   components:

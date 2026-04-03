@@ -21,5 +21,9 @@
         --p-button-primary-hover-color: var(--primary-text);
         --p-button-primary-hover-background: var(--danger-colour);
         --p-button-primary-hover-border-color: none;
+
+        --p-button-primary-active-color: var(--primary-text);
+        --p-button-primary-active-background: var(--danger-colour);
+        --p-button-primary-active-border-color: none;
     }
 </style>
