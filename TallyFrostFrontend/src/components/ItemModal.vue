@@ -88,16 +88,18 @@
     <PrimeDialog
         modal
         :visible="visible"
+        :draggable="false"
         :header="headerText"
-        :closable="false"
-        :style="{ width: '25rem'}"
+        :close-button-props="setModalCloseButtonProps(handleClose)"
+        style="width: var(--modal-base-width);"
     >
-        <div class="flex flex-col items-center gap-4 mb-4">
+        <span class="block mb-8" style="color: var(--text-muted);">Add a new item to <strong>{{ selectedLocation.name }}</strong>.</span>
+        <div class="flex flex-col gap-4 mb-4">
             <PrimeFloatLabel variant="in">
                 <PrimeInputText
                     id="itemName"
                     v-model="itemName"
-                    class="flex-auto"
+                    class="w-full"
                     autocomplete="off"
                 ></PrimeInputText>
                 <label for="itemName">Item name</label>
@@ -116,21 +118,17 @@
                 <PrimeDatePicker
                     id="expiryDate"
                     v-model="date"
+                    class="w-full"
                     :default-value="defaultDate"
                 ></PrimeDatePicker>
                 <label for="expiryDate">Select expiration date</label>
             </PrimeFloatLabel>
         </div>
-        <div class="flex justify-end gap-2 pt-4">
-            <PrimeButton
-                type="button"
-                label="Cancel"
-                severity="secondary"
-                @click="handleClose"
-            ></PrimeButton>
+        <div class="flex gap-2 pt-4">
             <PrimeButton
                 type="button"
                 :label="submitBtnText"
+                class="w-full"
                 @click="handleItemUpsert"
             ></PrimeButton>
         </div>

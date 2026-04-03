@@ -161,21 +161,21 @@
     <PrimeDialog
         modal
         :visible="deleteConfirmationVisible"
+        :draggable="false"
         :header="`Do you want to delete '${location.name}'?`"
-        :closable="false"
-        :style="{ width: '24rem' }"
+        :close-button-props="setModalCloseButtonProps(() => deleteConfirmationVisible = false)"
+        style="width: var(--modal-base-width)"
     >
-        <span>
-            {{ `Deleting '${location.name}' will also delete all the items in it` }}
+        <span class="block mb-8" style="color: var(--text-muted);">
+            {{ `Deleting '${location.name}' will also delete all the items in it!` }}
         </span>
         <div class="flex flex-row mt-11">
             <PrimeButton
-                rounded
-                label="Cancel"
-                severity="info"
-                @click="deleteConfirmationVisible = false"
-            ></PrimeButton>
-            <DeleteButton label="Delete" @delete="deleteLocation" />
+                type="button"
+                :label="`Yes, delete ${props.location.name}`"
+                class="w-full delete-location-btn"
+                @click="deleteLocation"
+            />
         </div>
     </PrimeDialog>
 
@@ -201,3 +201,19 @@
         />
     </div>
 </template>
+
+<style lang="css" scoped>
+    .delete-location-btn {
+        --p-button-primary-color: var(--text-muted);
+        --p-button-primary-background: var(--danger-colour);
+        --p-button-primary-border-color: none;
+
+        --p-button-primary-hover-color: var(--primary-text);
+        --p-button-primary-hover-background: var(--danger-colour);
+        --p-button-primary-hover-border-color: none;
+
+        --p-button-primary-active-color: var(--primary-text);
+        --p-button-primary-active-background: var(--danger-colour);
+        --p-button-primary-active-border-color: none;
+    }
+</style>

@@ -50,31 +50,28 @@
     <PrimeDialog
         modal
         :visible="visible"
+        :draggable="false"
         :header="headerText"
-        :closable="false"
-        :style="{ width: '25rem' }"
+        :close-button-props="setModalCloseButtonProps(handleClose)"
+        style="width: var(--modal-base-width)"
     >
-        <div class="flex flex-col items-center gap-4 mb-4">
+        <span class="block mb-8" style="color: var(--text-muted);">Add a new home to your profile.</span>
+        <div class="flex flex-col">
             <PrimeFloatLabel variant="in">
                 <PrimeInputText
                     id="homeName"
                     v-model="homeName" 
-                    class="flex-auto"
+                    class="w-full"
                     autocomplete="off"
                 ></PrimeInputText>
                 <label for="homeName">Home name</label>
             </PrimeFloatLabel>
         </div>
-        <div class="flex justify-end gap-2 pt-4">
-            <PrimeButton
-                type="button"
-                label="Cancel"
-                severity="secondary"
-                @click="handleClose"
-            ></PrimeButton>
+        <div class="flex gap-2 pt-4">
             <PrimeButton
                 type="button"
                 :label="submitBtnText"
+                class="w-full"
                 @click="handleHomeUpsert"
             ></PrimeButton>
         </div>

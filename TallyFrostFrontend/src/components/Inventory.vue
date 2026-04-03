@@ -65,6 +65,7 @@
                     @update="getLocations" 
                     :location="location" 
                     :allLocations="locations"
+                    :currentHomeName="currentHome!.name"
                 />
             </div>
         </div>
@@ -80,6 +81,7 @@
                 :visible="showLocationModal"
                 :mode="'Add'" 
                 :homeId="currentHome!.id" 
+                :homeName="currentHome!.name"
                 :location="null" 
             />
         </div>

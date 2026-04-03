@@ -8,6 +8,7 @@
         mode: ModalMode
         location: Location | null
         homeId: number
+        homeName?: string | undefined 
         visible: boolean
     }>()
     const emit = defineEmits(['close', 'update'])
@@ -47,20 +48,32 @@
         } else {
             //TODO: add validation handling
         }
-    }
+    } 
 </script>
 
 <template>
-    <PrimeDialog :visible="visible" modal :header="headerText" :closable="false" :style="{ width: '25rem' }">
-        <div class="flex flex-col items-center gap-4 mb-4">
+    <PrimeDialog 
+        modal 
+        :visible="visible" 
+        :draggable="false"
+        :header="headerText"
+        :close-button-props="setModalCloseButtonProps(handleClose)"
+        style="width: var(--modal-base-width);"
+    >
+        <span class="block mb-8" style="color: var(--text-muted);">Add a new location to <strong>{{ props.homeName }}</strong>.</span>
+        <div class="flex flex-col gap-4 mb-4">
             <PrimeFloatLabel variant="in">
-                <PrimeInputText id="locationName" v-model="locationName" class="flex-auto" autocomplete="off"></PrimeInputText>
+                <PrimeInputText 
+                    id="locationName" 
+                    v-model="locationName" 
+                    class="w-full" 
+                    autocomplete="off">
+                </PrimeInputText>
                 <label for="locationName">Location name</label>
             </PrimeFloatLabel>
         </div>
-        <div class="flex justify-end gap-2 pt-4">
-            <PrimeButton type="button" label="Cancel" severity="secondary" @click="handleClose"></PrimeButton>
-            <PrimeButton type="button" :label="submitBtnText" @click="handleLocationUpsert"></PrimeButton>
+        <div class="flex gap-2 pt-4">
+            <PrimeButton type="button" :label="submitBtnText" class="w-full" @click="handleLocationUpsert"></PrimeButton>
         </div>
     </PrimeDialog>
 </template>
