@@ -1,0 +1,4 @@
+{
+    "vue.format.style.initialIndent": true,
+    "vue.format.script.initialIndent": true
+}
