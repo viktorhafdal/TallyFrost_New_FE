@@ -91,18 +91,6 @@ import { useUserApiService } from '~/services/api/userApiService';
             </template>
         </PrimeCard>
     </div>
-
-    <div class="absolute bottom-5 right-5">
-        <PrimeMessage
-            closable
-            severity="warn"
-            class="bottom-4"
-        >
-            <p>This page is still under development.</p>
-            <p>For now you can delete your account, if you wish to do so.</p>
-        </PrimeMessage>
-    </div>
-
     <PrimeConfirmDialog></PrimeConfirmDialog>
 </template>
 
