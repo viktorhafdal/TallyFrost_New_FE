@@ -28,7 +28,6 @@ export default defineNuxtConfig({
 
   css:
   [
-    'primeicons/primeicons.css',
     '@/css/main.css',
   ],
 
@@ -44,29 +43,9 @@ export default defineNuxtConfig({
     '@nuxt/a11y',
     '@nuxt/fonts',
     '@nuxt/hints',
-    '@primevue/nuxt-module',
     '@pinia/nuxt',
     '@nuxtjs/tailwindcss'
   ],
-
-  primevue: 
-  {
-    usePrimeVue: true,
-    autoImport: true,
-    options: {
-      ripple: false,
-      theme: {
-        preset: TallyPreset,
-        options: {
-          darkModeSelector: 'system'
-        }
-      }
-    },
-    components: {
-      prefix: 'Prime',
-      include: '*' 
-    },
-  },
 
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
