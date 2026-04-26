@@ -1,8 +1,10 @@
 <template>
-  <div>
-    <NuxtLayout>
-    <NuxtRouteAnnouncer />
-    <NuxtPage />
-    </NuxtLayout>
-  </div>
+  <NuiApp>
+    <div>
+      <NuxtLayout>
+      <NuxtRouteAnnouncer />
+      <NuxtPage />
+      </NuxtLayout>
+    </div>
+  </NuiApp>
 </template>

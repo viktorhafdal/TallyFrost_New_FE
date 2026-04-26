@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "./global/global.css";
+
+@theme {
+    --font-sans: 'Poppins', sans-serif;
+}
+
+@theme static {
+    --color-brand-50: #f6f8fb;
+    --color-brand-100: #d2dfed;
+    --color-brand-200: #aec6df;
+    --color-brand-300: #8aadd1;
+    --color-brand-400: #6694c2;
+    --color-brand-500: #427bb4;
+    --color-brand-600: #386999;
+    --color-brand-700: #2e567e;
+    --color-brand-800: #244463;
+    --color-brand-900: #1a3148;
+    --color-brand-950: #111f2d;
+}

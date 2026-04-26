@@ -1,5 +1,3 @@
-import { TallyPreset } from './theme/tallyTheme';
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   runtimeConfig: 
@@ -28,24 +26,38 @@ export default defineNuxtConfig({
 
   css:
   [
-    '@/css/main.css',
+    '@/assets/css/main.css',
   ],
 
   components:
   [
-    { path: '~/components/Buttons' },
+    { path: '@/components/Buttons' },
     '~/components'
   ],
 
   modules: 
   [
-    '@nuxt/icon',
+    '@nuxt/ui',
     '@nuxt/a11y',
-    '@nuxt/fonts',
     '@nuxt/hints',
     '@pinia/nuxt',
-    '@nuxtjs/tailwindcss'
   ],
+
+  ui: {
+    prefix: 'Nui',
+    fonts: true,
+    colorMode: false,
+    theme: {
+      colors: [
+        'primary',
+        'secondary',
+        'info',
+        'success',
+        'warning',
+        'error', 
+      ],
+    },
+  },
 
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
