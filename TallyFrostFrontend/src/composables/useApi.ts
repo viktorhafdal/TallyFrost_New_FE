@@ -44,13 +44,10 @@ export const useApi = () => {
             }
         }
 
-        try {
-            return (await $fetch<TallyFrostResponse<T>>(url, fetchOptions))
-                .response
-        } catch (error) {
-            console.error(`Error executing ${method} API request: `, error)
-            throw error
-        }
+        return (await $fetch<TallyFrostResponse<T>>(
+            url, 
+            fetchOptions)
+        ).response;
     }
 
     const post = async <T>(
@@ -73,6 +70,7 @@ export const useApi = () => {
         return await request<T>(
             `${baseURL}/${endpoint}/${id}`,
             'get',
+            undefined,
             (options = options)
         )
     }
@@ -99,6 +97,7 @@ export const useApi = () => {
         return await request<T>(
             id ? `${baseURL}/${endpoint}/${id}` : `${baseURL}/${endpoint}`,
             'delete',
+            undefined,
             (options = options)
         )
     }
