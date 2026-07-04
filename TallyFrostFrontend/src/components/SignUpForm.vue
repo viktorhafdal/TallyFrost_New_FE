@@ -76,18 +76,18 @@ import type { SignUpUserDto } from '~/types/domain/user';
 
         try {
             await userApiService.signup(signUpUserDto);
-            toastService.success
-            (
-                'Sign up succesful!',
-                'You can now login.'
-            ); 
+            // toastService.success
+            // (
+            //     'Sign up succesful!',
+            //     'You can now login.'
+            // ); 
             
             return navigateTo('/login');
         } catch (error) {
-            toastService.error(
-                'Sign up failed!',
-                'There was an error signing you up. Please try again.'
-            );
+            // toastService.error(
+            //     'Sign up failed!',
+            //     'There was an error signing you up. Please try again.'
+            // );
         }
     }
 </script>

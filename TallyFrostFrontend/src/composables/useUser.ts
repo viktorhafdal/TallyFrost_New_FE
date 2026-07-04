@@ -37,9 +37,9 @@ export const useUser = () => {
         try {
             window.location.href = `${api.baseURL}/auth/externalLogin?provider=${provider}&returnUrl=${api.returnUrl}`
         } catch (error) {
-            toastService.error(
-                `There was an error logging in with ${provider}. Please try again.`
-            )
+            // toastService.error(
+            //     `There was an error logging in with ${provider}. Please try again.`
+            // )
             console.error(`Error logging in with external provider: `, error)
             throw error
         }

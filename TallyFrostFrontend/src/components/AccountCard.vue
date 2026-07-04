@@ -11,11 +11,11 @@ import { useUserApiService } from '~/services/api/userApiService';
             await userApiService.deleteUser();
             location.reload();
         } catch (error) {
-            toastService.error
-            (
-                'Error deleting user!',
-                'There was an error deleting your user. Please try again.'
-            );
+            // toastService.error
+            // (
+            //     'Error deleting user!',
+            //     'There was an error deleting your user. Please try again.'
+            // );
         }
     }
 </script>

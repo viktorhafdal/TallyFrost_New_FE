@@ -7,11 +7,11 @@
         try {
             await userStore.logout();
         } catch (error) {
-            toastService.error
-            (
-                'Failed to log out!',
-                'There was an error logging you out. Please try again.'
-            )
+            // toastService.error
+            // (
+            //     'Failed to log out!',
+            //     'There was an error logging you out. Please try again.'
+            // )
         } finally {
             router.push('/login');
         }

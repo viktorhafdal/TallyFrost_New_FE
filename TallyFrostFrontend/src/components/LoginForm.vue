@@ -62,15 +62,15 @@
 
         try {
             await userApiService.login(loginUserDto);
-            toastService.success('Login successful!');
+            // toastService.success('Login successful!');
 
             return navigateTo('/');
         } catch (error) {
-            toastService.error
-            (
-                'Failed to login!',
-                'Login failed. Please make sure email and password are correct.'
-            );
+            // toastService.error
+            // (
+            //     'Failed to login!',
+            //     'Login failed. Please make sure email and password are correct.'
+            // );
         }
     };
 </script>

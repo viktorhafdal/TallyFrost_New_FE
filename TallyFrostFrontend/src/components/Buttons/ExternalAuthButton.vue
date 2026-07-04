@@ -15,11 +15,11 @@
                 ExternalAuthProvider[props.provider]
             );
         } catch (error) {
-            toastService.error
-            (
-                'Failed to login!',
-                'Login failed. Please try again.'
-            );
+            // toastService.error
+            // (
+            //     'Failed to login!',
+            //     'Login failed. Please try again.'
+            // );
         }
     }
 </script>

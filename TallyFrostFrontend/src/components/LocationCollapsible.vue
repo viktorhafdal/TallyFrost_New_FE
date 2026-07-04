@@ -4,6 +4,7 @@
     import type { ModalMode } from '~/types/ui/modalMode';
     import { useItemApiService } from '~/services/api/itemApiService';
     import { useLocationApiService } from '~/services/api/locationApiService';
+    import type { TableColumn } from '@nuxt/ui';
 
     const itemApiService = useItemApiService();
     const locationApiService = useLocationApiService();
@@ -36,7 +37,7 @@
             await locationApiService.remove(props.location.id);
             emit('update');
         } catch (error) {
-            toastService.error('There was an error deleting the location!');
+            // toastService.error('There was an error deleting the location!');
         }
     };
 
@@ -69,7 +70,7 @@
             await getItemsForLocation();
             emit('update');
         } catch (error) {
-            toastService.error('There was an error deleting the item!');
+            // toastService.error('There was an error deleting the item!');
         }
     }
 
@@ -77,143 +78,49 @@
         try {
             await getItemsForLocation();
         } catch (error) {
-            toastService.error(
-                `There was an error loading items for location ${props.location.name}`
-            );
+            // toastService.error(
+            //     `There was an error loading items for location ${props.location.name}`
+            // );
         }
     });
+
+    const columns: TableColumn<Item>[] = [
+        {
+            accessorKey: 'name',
+            header: 'Name',
+            cell: ({ row }) => `${row.getValue('name')}`
+        },
+        {
+            header: 'Expiration date',
+            cell: ({ row }) => {
+                const data = new Date(row.getValue('expiryDate'));
+                return data ? FormatToEuString(data) : '-';
+            },
+        },
+        {
+            header: 'Expires in (days)',
+            cell: ({ row }) => {
+                const data = new Date(row.getValue('expiryDate'));
+                return data ? `${CalculateDaysTillExpiryDate(data)} days` : '-';
+            }
+        },
+    ];
 </script>
 
 <template>
-    <Collapsible>
-        <template #header>
-            <div class="flex flex-row flex-grow justify-between">
-                <div class="flex justify-start">
-                    <div>
-                        <span class="text-xl ps-3">
-                            {{ props.location.name }} &nbsp;
-                        </span>
-                        <EditButton @edit="showLocationModal = true" />
-                    </div>
-                </div>
-                <div class="flex justify-end">
-                    <AddButton
-                        rounded
-                        icon="pi pi-plus-circle"
-                        @add="handleAddItem"
-                        size="medium"
-                        label="Add item"
-                    />
-                    <DeleteButton
-                        label="Delete location"
-                        size="medium"
-                        @delete="deleteConfirmationVisible = true"
-                    />
-                    <RefreshButton
-                        size="medium"
-                        :class="{ 'pi-spin': isRefreshing }"
-                        @refresh="handleRefresh"
-                    />
-                </div>
-            </div>
-        </template>
+    <NuiCollapsible class="flex flex-col gap-2 w-48">
+        <NuiButton
+            class="group"
+            :label="$props.location.name"
+            color="neutral"
+            variant="subtle"
+            trailingIcon="i-lucide-chevron-down"
+            block
+            :ui="{trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200'}"
+        />
 
         <template #content>
-            <PrimeDataTable
-                :value="items"
-                dataKey="id"
-                :rowHover="true"
-            >
-                <template>
-                    <PrimeColumn 
-                        field="name"
-                        header="Name"
-                    ></PrimeColumn>
-                    <PrimeColumn header="Expiration Date">
-                        <template #body="{ data }">
-                            {{ 
-                                data.expiryDate
-                                    ? FormatToEuString(data.expiryDate)
-                                    : '-'
-                            }}
-                        </template>
-                    </PrimeColumn>
-                    <PrimeColumn header="Expires in (days)">
-                        <template #body="{ data }">
-                            {{
-                                data.expiryDate
-                                    ? `${CalculateDaysTillExpiryDate(data.expiryDate)} days`
-                                    : '-'
-                            }}
-                        </template>
-                    </PrimeColumn>
-                    <PrimeColumn class="!text-end">
-                        <template #body="{ data }">
-                            <EditButton @edit="handleEditItem(data)" />
-                            <DeleteButton @delete="() => deleteItem(data.id)" />
-                        </template>
-                    </PrimeColumn>
-                </template>
-            </PrimeDataTable>
+            <NuiTable :data="items" :columns="columns" class="flex-1" />
         </template>
-    </Collapsible>
-
-    <PrimeDialog
-        modal
-        :visible="deleteConfirmationVisible"
-        :draggable="false"
-        :header="`Do you want to delete '${location.name}'?`"
-        :close-button-props="setModalCloseButtonProps(() => deleteConfirmationVisible = false)"
-        style="width: var(--modal-base-width)"
-    >
-        <span class="block mb-8" style="color: var(--text-muted);">
-            {{ `Deleting '${location.name}' will also delete all the items in it!` }}
-        </span>
-        <div class="flex flex-row mt-11">
-            <PrimeButton
-                type="button"
-                :label="`Yes, delete ${props.location.name}`"
-                class="w-full delete-location-btn"
-                @click="deleteLocation"
-            />
-        </div>
-    </PrimeDialog>
-
-    <div>
-        <ItemModal
-            @close="showItemModal = false"
-            @add-item="update"
-            @update-item="update"
-            :mode="itemModalMode"
-            :item="selectedItem"
-            :visible="showItemModal"
-            :locations="allLocations"
-            :initial-location="location"
-        />
-
-        <LocationModal
-            @close="showLocationModal = false"
-            @update="emit('update')"
-            :visible="showLocationModal"
-            :mode="'Edit'"
-            :homeId="location.homeId"
-            :location="location"
-        />
-    </div>
+    </NuiCollapsible>
 </template>
-
-<style lang="css" scoped>
-    .delete-location-btn {
-        --p-button-primary-color: var(--text-muted);
-        --p-button-primary-background: var(--danger-colour);
-        --p-button-primary-border-color: none;
-
-        --p-button-primary-hover-color: var(--primary-text);
-        --p-button-primary-hover-background: var(--danger-colour);
-        --p-button-primary-hover-border-color: none;
-
-        --p-button-primary-active-color: var(--primary-text);
-        --p-button-primary-active-background: var(--danger-colour);
-        --p-button-primary-active-border-color: none;
-    }
-</style>
